@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雙語教案產生器｜三套指令・空白範本・一鍵複製</title>
+<meta name="description" content="雙語教案產生器：三套現成指令（A 雙語競賽版林子斌格式、B 中文 108 課綱、C 臺南高實玫格式），選版本、填單元資料、一鍵複製到 ChatGPT／Gemini／Claude，附 Word 空白範本下載。">
+<meta name="theme-color" content="#F5F0E4">
+<meta property="og:title" content="雙語教案產生器｜三套指令・空白範本・一鍵複製">
+<meta property="og:description" content="選版本、填單元資料，複製後貼到 ChatGPT／Gemini／Claude，就能產出對應格式的完整教案。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="rwd-base.css">
+<link rel="stylesheet" href="wren-sign.css">
+<style>
+:root {
+  --paper: #F5F0E4;
+  --paper-2: #EFE8D6;
+  --card: #FBF7EC;
+  --ink: #23201A;
+  --ink-soft: #5C5548;
+  --ink-faint: #8A8272;
+  --line: rgba(35, 32, 26, 0.14);
+  --line-strong: rgba(35, 32, 26, 0.28);
+  --accent: #1F5C4A;
+  --accent-soft: #E2EDE4;
+  --accent-ink: #174535;
+  --clay: #B4552B;
+  --clay-soft: #F3E2D6;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 36px);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  z-index: 99;
+}
+.skip:focus { left: 8px; top: 8px; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(40px, 7vw, 84px) clamp(28px, 4vw, 44px);
+  background:
+    linear-gradient(180deg, #ECE4D0 0%, var(--paper) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero::after {
+  content: "教案";
+  position: absolute;
+  right: clamp(-20px, 2vw, 40px);
+  bottom: -0.28em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(120px, 24vw, 260px);
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  letter-spacing: 0.22em;
+  color: var(--clay);
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.15rem, 6.4vw, 3.9rem);
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.hero .lead {
+  margin: 16px 0 0;
+  max-width: 38em;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  color: var(--ink-soft);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.chips li {
+  font-size: 0.875rem;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 253, 246, 0.6);
+  color: var(--ink-soft);
+}
+
+/* ---------- steps ---------- */
+main { padding-block: clamp(28px, 5vw, 56px) 24px; }
+
+.step {
+  margin-bottom: clamp(36px, 6vw, 64px);
+  scroll-margin-top: 16px;
+}
+.step-head { margin-bottom: 18px; }
+.step-head .num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  color: var(--clay);
+  border-bottom: 2px solid var(--clay);
+  padding-bottom: 2px;
+  margin-bottom: 8px;
+}
+.step-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.3;
+}
+.step-head p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  max-width: 44em;
+  font-size: 1rem;
+}
+
+/* ---------- version cards ---------- */
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+}
+.vcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.vcard:hover { border-color: var(--accent); background: #F8F3E4; }
+.vcard input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.vcard:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vcard.is-on {
+  border-color: var(--accent);
+  background: #F4F8F2;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.vtop { display: flex; align-items: baseline; gap: 10px; }
+.vletter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.vname { font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.vname small { font-weight: 500; color: var(--ink-faint); font-size: 0.75rem; margin-left: 4px; }
+.vbasis { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6; }
+.vfit { font-size: 0.875rem; color: var(--ink-faint); line-height: 1.55; }
+.vmark {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.vmark svg { width: 12px; height: 12px; opacity: 0; }
+.vcard.is-on .vmark { background: var(--accent); border-color: var(--accent); }
+.vcard.is-on .vmark svg { opacity: 1; }
+
+/* ---------- form ---------- */
+form { margin: 0; }
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+.group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.group-title:first-child { margin-top: 0; }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field[hidden] { display: none; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.field label .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+  background: var(--clay-soft);
+  color: #8C3E1D;
+}
+.field label .tag.opt { background: var(--paper-2); color: var(--ink-faint); }
+.field .hint { font-size: 0.875rem; color: var(--ink-faint); line-height: 1.5; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #FFFDF7;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 9px 12px;
+  min-height: 44px;
+}
+.field textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.req-count {
+  display: inline-block;
+  margin-left: 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+.req-count.missing { color: var(--clay); }
+
+/* ---------- actions ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  line-height: 1.3;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #F7F3E6;
+  font-size: 1rem;
+  padding-inline: 22px;
+}
+.btn.primary:hover { background: var(--accent-ink); }
+.btn.ghost { background: transparent; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+#copyHint {
+  margin: 12px 0 0;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+#copyHint.warn { color: var(--clay); }
+
+details.peek {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 253, 246, 0.65);
+}
+details.peek summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+details.peek pre {
+  margin: 0;
+  padding: 4px 14px 14px;
+  font-family: "SFMono-Regular", Consolas, "Noto Sans TC", monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 340px;
+  overflow: auto;
+  color: var(--ink-soft);
+}
+
+/* ---------- where cards ---------- */
+.where {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+.where article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.where h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.where p { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ---------- notes ---------- */
+.notes {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--clay);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.notes h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.notes ul { margin: 0; padding-left: 1.25em; }
+.notes li { margin-bottom: 8px; color: var(--ink-soft); font-size: 1rem; }
+.notes li:last-child { margin-bottom: 0; }
+
+.origin {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+}
+.origin p { margin: 0 0 8px; max-width: 52em; }
+
+/* ---------- footer + controls ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 8px 0;
+  margin-top: clamp(20px, 4vw, 40px);
+}
+footer .wrap { padding-bottom: 32px; }
+.foot-note {
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  margin: 6px 0 0;
+}
+
+.to-top {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #F7F3E6;
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(23, 69, 53, 0.28);
+}
+.to-top:hover { background: var(--accent-ink); }
+.to-top:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+.to-top svg { width: 18px; height: 18px; }
+
+@media (max-width: 560px) {
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; }
+  .vletter { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vcard, .btn { transition: none; }
+}
+
+@media print {
+  .to-top { display: none; }
+  .hero::after { display: none; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2026 雙語營隊・教學工具</p>
+    <h1>雙語教案產生器</h1>
+    <p class="lead">三套現成指令：選好版本、填完單元資料，按一下複製，貼到 ChatGPT、Gemini 或 Claude，就能得到符合該格式的完整教案。三份 Word 空白範本也可以直接下載。</p>
+    <ul class="chips">
+      <li>3 套指令</li>
+      <li>3 份 Word 空白範本</li>
+      <li>純網頁，免登入、資料不離機</li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- 01 選版本 -->
+    <section class="step" id="step-version">
+      <div class="step-head">
+        <span class="num">STEP 01</span>
+        <h2>選版本</h2>
+        <p>三種格式互不通用，先看要交給哪個單位。全國、教育部、國教署的競賽用 A；中文教案用 B；臺南市雙語實驗計畫用 C。</p>
+      </div>
+      <div class="versions" role="radiogroup" aria-label="教案版本">
+        <label class="vcard is-on" data-ver="A">
+          <input type="radio" name="ver" value="A" checked>
+          <span class="vmark" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="#F7F3E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="vtop"><span class="vletter">A</span><span class="vname">雙語教案設計<small>競賽版 v3</small></span></span>
+          <span class="vbasis">林子斌教授團隊格式（國教署官方徵選格式）＋沃土模式 FERTILE 七大原則＋Bloom 認知矩陣，內含 M 型化差異化策略。</span>
+          <span class="vfit">用於：教育部國教署優良雙語教學教案徵選、各縣市雙語教案徵選。</span>
+        </label>
+        <label class="vcard" data-ver="B">
+          <input type="radio" name="ver" value="B">
+          <span class="vmark" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="#F7F3E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="vtop"><span class="vletter">B</span><span class="vname">一般教案設計<small>中文 v3</small></span></span>
+          <span class="vbasis">108 課綱素養導向普通教案格式，設「差異化措施 Differentiation」欄，適合公開授課與實習。</span>
+          <span class="vfit">用於：中文公開授課、實習教案、教案徵選、資源班與特教班。</span>
+        </label>
+        <label class="vcard" data-ver="C">
+          <input type="radio" name="ver" value="C">
+          <span class="vmark" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="#F7F3E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="vtop"><span class="vletter">C</span><span class="vname">雙語教案設計<small>臺南版</small></span></span>
+          <span class="vbasis">高實玫教授團隊格式（臺南市 109 年 2 月修訂版），結合 Coyle 4C 與 Bloom 認知層次，學習任務需標代碼。</span>
+          <span class="vfit">用於：臺南市雙語實驗計畫教案徵選、臺南市雙語教學實驗學校。</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 02 填單元資料 -->
+    <section class="step" id="step-form">
+      <div class="step-head">
+        <span class="num">STEP 02</span>
+        <h2>填單元資料</h2>
+        <p>填好的欄位會接在指令後面送出，AI 就不必再問一輪了。沒填的欄位會請 AI 用合理預設。<span class="req-count" id="reqCount"></span></p>
+      </div>
+      <form id="lessonForm" novalidate autocomplete="off">
+        <div class="group-title">必填</div>
+        <div class="fields">
+
+          <div class="field" data-v="A B C" data-label="教育階段" data-req="1">
+            <label for="f-stage">教育階段</label>
+            <select id="f-stage">
+              <option value="">請選擇</option>
+              <option value="A=國小 1-2 年級（第一學習階段）">A｜國小 1-2 年級（第一學習階段）</option>
+              <option value="B=國小 3-4 年級（第二學習階段）">B｜國小 3-4 年級（第二學習階段）</option>
+              <option value="C=國小 5-6 年級（第三學習階段）">C｜國小 5-6 年級（第三學習階段）</option>
+              <option value="D=國中 7-9 年級（第四學習階段）">D｜國中 7-9 年級（第四學習階段）</option>
+              <option value="E=高中（第五學習階段）">E｜高中（第五學習階段）</option>
+            </select>
+          </div>
+
+          <div class="field" data-v="A B" data-label="主要學科領域" data-req="1">
+            <label for="f-domain">主要學科領域</label>
+            <input id="f-domain" type="text" placeholder="例如：自然科學 Earth Science" inputmode="text">
+            <span class="hint">國小 1-2 年級可填生活課程、健康與體育；雙語徵選通常不含語文領域。</span>
+          </div>
+
+          <div class="field" data-v="C" data-label="配合融入之學科領域" data-req="1">
+            <label for="f-domain-c">配合融入之學科領域</label>
+            <input id="f-domain-c" type="text" placeholder="可填多項，例如：自然科學、藝術、社會領域" inputmode="text">
+            <span class="hint">臺南版可選：數學、自然科學、綜合活動、健康與體育、生活課程、藝術、科技（第四學習階段）、社會領域。</span>
+          </div>
+
+          <div class="field" data-v="A B" data-label="單元名稱" data-req="1">
+            <label for="f-unit">單元名稱</label>
+            <input id="f-unit" type="text" placeholder="建議中英對照，如：Measuring Weight 重量量測">
+          </div>
+
+          <div class="field" data-v="C" data-label="課程名稱" data-req="1">
+            <label for="f-unit-c">課程名稱</label>
+            <input id="f-unit-c" type="text" placeholder="建議中英對照，如：Measuring Weight 重量量測">
+          </div>
+
+          <div class="field" data-v="A B C" data-label="單元總節數" data-req="1">
+            <label for="f-periods">單元總節數</label>
+            <input id="f-periods" type="number" min="1" max="20" step="1" placeholder="例如：4">
+            <span class="hint">以單元為設計單位，2-6 節為佳。</span>
+          </div>
+
+          <div class="field" data-v="A" data-label="教學模式" data-req="1">
+            <label for="f-mode">教學模式</label>
+            <select id="f-mode">
+              <option value="">請選擇</option>
+              <option value="A=領域教師單獨授課">A｜領域教師單獨授課</option>
+              <option value="B=領域＋英語教師協同教學">B｜領域＋英語教師協同教學</option>
+              <option value="C=領域＋外籍教師協同教學">C｜領域＋外籍教師協同教學</option>
+            </select>
+          </div>
+
+          <div class="field" data-v="A" data-label="學生英語準備度" data-req="1">
+            <label for="f-readiness">學生英語準備度</label>
+            <input id="f-readiness" type="text" placeholder="初級／中級／高級，或寫已學過的字詞句型">
+          </div>
+
+          <div class="field" data-v="B" data-label="適用班型" data-req="1">
+            <label for="f-classtype">適用班型</label>
+            <select id="f-classtype">
+              <option value="">請選擇</option>
+              <option value="A=普通班">A｜普通班</option>
+              <option value="B=分散式資源班">B｜分散式資源班</option>
+              <option value="C=集中式特殊教育班">C｜集中式特殊教育班</option>
+              <option value="D=巡迴輔導班">D｜巡迴輔導班</option>
+            </select>
+          </div>
+
+          <div class="field wide" data-v="B" data-label="主題數量及各主題名稱" data-req="1">
+            <label for="f-themes">主題數量及各主題名稱</label>
+            <textarea id="f-themes" placeholder="範本以「主題」為單位，每個主題通常 1 節。例：單元「分數的概念」分 4 個主題&#10;- 主題一：認識真分數&#10;- 主題二：認識假分數&#10;- 主題三：分數的比較&#10;- 主題四：分數的應用"></textarea>
+          </div>
+
+          <div class="field" data-v="A C" data-label="班級學生程度差異" data-req="1">
+            <label for="f-level">班級學生程度差異</label>
+            <select id="f-level">
+              <option value="">請選擇</option>
+              <option value="A=差異不大（全班程度相近）">A｜差異不大（全班程度相近）</option>
+              <option value="B=中度差異（常態分布）">B｜中度差異（常態分布）</option>
+              <option value="C=M 型化嚴重（部分學生英語／學科很強，部分很弱）">C｜M 型化嚴重（部分學生英語／學科很強，部分很弱）</option>
+            </select>
+            <span class="hint">雙語課室常見 C，請如實評估。</span>
+          </div>
+
+        </div>
+
+        <div class="group-title">選填（沒填就交給 AI 用合理預設）</div>
+        <div class="fields">
+
+          <div class="field" data-v="A B" data-label="學校名稱" data-req="0">
+            <label for="f-school">學校名稱 <span class="tag opt">選填</span></label>
+            <input id="f-school" type="text" placeholder="例如：臺南市立○○國民小學">
+          </div>
+
+          <div class="field" data-v="C" data-label="學校全銜" data-req="0">
+            <label for="f-school-c">學校全銜 <span class="tag opt">選填</span></label>
+            <input id="f-school-c" type="text" placeholder="例如：臺南市立○○國民小學">
+          </div>
+
+          <div class="field" data-v="A B" data-label="教案設計者" data-req="0">
+            <label for="f-designer">教案設計者 <span class="tag opt">選填</span></label>
+            <input id="f-designer" type="text" placeholder="姓名">
+          </div>
+
+          <div class="field" data-v="C" data-label="設計者" data-req="0">
+            <label for="f-designer-c">設計者 <span class="tag opt">選填</span></label>
+            <input id="f-designer-c" type="text" placeholder="姓名">
+          </div>
+
+          <div class="field" data-v="C" data-label="適用年級" data-req="0">
+            <label for="f-grade">適用年級 <span class="tag opt">選填</span></label>
+            <input id="f-grade" type="text" placeholder="例如：三年級下學期">
+          </div>
+
+          <div class="field" data-v="A B" data-label="教材來源" data-req="0">
+            <label for="f-material">教材來源 <span class="tag opt">選填</span></label>
+            <input id="f-material" type="text" placeholder="教科書出版社與單元／自編／網路資源">
+          </div>
+
+          <div class="field" data-v="A C" data-label="校本素養指標" data-req="0">
+            <label for="f-schoolbased">校本素養指標 <span class="tag opt">選填</span></label>
+            <input id="f-schoolbased" type="text" placeholder="沒有就免填">
+          </div>
+
+          <div class="field" data-v="A B C" data-label="議題融入" data-req="0">
+            <label for="f-issues">議題融入 <span class="tag opt">選填</span></label>
+            <input id="f-issues" type="text" placeholder="從 19 個議題選，至多 2 項">
+          </div>
+
+          <div class="field" data-v="B" data-label="差異化措施" data-req="0">
+            <label for="f-diff">差異化措施 <span class="tag opt">選填</span></label>
+            <select id="f-diff">
+              <option value="">請選擇</option>
+              <option value="需要">需要</option>
+              <option value="不需要">不需要</option>
+              <option value="由 AI 判斷">由 AI 判斷</option>
+            </select>
+            <span class="hint">資源班、特殊教育班建議選「需要」。</span>
+          </div>
+
+          <div class="field wide" data-v="A B C" data-label="特殊重點或限制" data-req="0">
+            <label for="f-special">特殊重點或限制 <span class="tag opt">選填</span></label>
+            <textarea id="f-special" placeholder="例如：要結合 SDGs、PBL、特殊節慶，或要避開某些活動"></textarea>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+    <!-- 03 複製貼上 -->
+    <section class="step" id="step-copy">
+      <div class="step-head">
+        <span class="num">STEP 03</span>
+        <h2>複製，貼到 AI</h2>
+        <p>「複製完整訊息」會把指令全文和你在上面填的內容合成一則訊息。到任何一個 AI 對話貼上、送出，就會開始產出教案。</p>
+      </div>
+      <div class="actions">
+        <button id="btnCopyAll" class="btn primary" type="button">
+          複製完整訊息
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 5V3.6A1.6 1.6 0 0 0 9.2 2H3.6A1.6 1.6 0 0 0 2 3.6v6.6a1.6 1.6 0 0 0 1.6 1.6H5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button id="btnCopyPrompt" class="btn" type="button">只複製指令</button>
+        <a id="dlPrompt" class="btn ghost" href="#" download>下載指令 .md</a>
+        <a id="dlTemplate" class="btn ghost" href="#" download>下載空白範本 .docx</a>
+      </div>
+      <p id="copyHint" role="status" aria-live="polite"></p>
+
+      <details class="peek">
+        <summary>先看會送出的內容（指令＋我填的欄位）</summary>
+        <pre id="fillPreview"></pre>
+      </details>
+      <details class="peek">
+        <summary>看指令全文（<span id="promptLen"></span>）</summary>
+        <pre id="promptView"></pre>
+      </details>
+    </section>
+
+    <!-- 貼到哪裡 -->
+    <section class="step" id="step-where">
+      <div class="step-head">
+        <span class="num">STEP 04</span>
+        <h2>貼到哪裡</h2>
+        <p>三個都用一般免費帳號就可以。想做成固定的工具，再依右邊的方式建自己的 GPT、Gem 或 Project。</p>
+      </div>
+      <div class="where">
+        <article>
+          <h3>ChatGPT</h3>
+          <p>開新對話，貼上，送出。要固定重用：建立自己的 GPT，Instructions 貼指令，Knowledge 放空白範本。</p>
+        </article>
+        <article>
+          <h3>Gemini</h3>
+          <p>開新對話，貼上，送出。要固定重用：建立 Gem，指令欄貼指令，附件放空白範本。</p>
+        </article>
+        <article>
+          <h3>Claude</h3>
+          <p>開新對話，貼上，送出。要固定重用：建立 Project，instructions 貼指令，Project knowledge 放空白範本。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 送出前看一眼 -->
+    <section class="step" id="step-check">
+      <div class="notes">
+        <h2>送出前看一眼</h2>
+        <ul>
+          <li>領域核心素養、學習表現、學習內容與議題代碼，請再對照 CIRN（<a href="https://cirn.moe.edu.tw/" target="_blank" rel="noopener">https://cirn.moe.edu.tw/</a>）確認；AI 給的代碼要核過再交。</li>
+          <li>教學流程每一節的時間要加得起來，等於該節分鐘數（國小 40 分鐘、國中以上 45 分鐘）。</li>
+          <li>AI 如果只給文字，可以請它「照空白範本的欄位與表格輸出成 Markdown 表格」，再貼進下載的 Word 範本；或把範本上傳給它照抄欄位。</li>
+          <li>這個網頁不會把你填的資料傳到任何地方，所有內容只留在你的瀏覽器；按下複製之後，才會貼進你自己的 AI 對話。</li>
+        </ul>
+      </div>
+
+      <div class="origin">
+        <p>這個工具原本是 2026 雙語營隊教師版網頁上的兩顆按鈕：「雙語教案產生器 · GPT」與「雙語教案產生器 · Gemini」。原本的 ChatGPT Custom GPT 與 Gemini Gem 分享連結目前已失效，三套指令、知識庫與空白範本已從備份還原，改放在這裡，免費公開使用。</p>
+        <p>指令 A 依林子斌教授團隊的公開格式、指令 C 依高實玫教授團隊的臺南市 109 年 2 月修訂版 CLIL 格式設計，指令 B 為 108 課綱普通教案格式；課綱代碼與格式仍以各單位公告為準。</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="wren-sign"><span class="ws-role">系統開發</span><span class="ws-dot" aria-hidden="true"></span><span class="ws-name">Wren</span></p>
+    <p class="foot-note">2026 雙語營隊教學工具・指令與範本可自由用於教案設計與師資培育</p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="回到最上面" title="回到最上面">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M8 3.5 3.6 7.9M8 3.5l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<script src="prompts-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var P = window.LESSON_PROMPTS || {};
+  var META = {
+    A: {
+      prompt: "prompts/A_雙語教案設計_競賽版v3.md",
+      promptName: "指令A_雙語教案設計_競賽版v3.md",
+      template: "templates/A_雙語課程教案_空白範本_林子斌版v3.docx",
+      templateName: "A_雙語課程教案_空白範本_林子斌版v3.docx",
+      label: "A 雙語教案設計（競賽版）"
+    },
+    B: {
+      prompt: "prompts/B_一般教案設計_中文v3.md",
+      promptName: "指令B_一般教案設計_中文v3.md",
+      template: "templates/B_108課綱教案_空白範本_普通版v3.docx",
+      templateName: "B_108課綱教案_空白範本_普通版v3.docx",
+      label: "B 一般教案設計（中文）"
+    },
+    C: {
+      prompt: "prompts/C_雙語教案設計_臺南高實玫版.md",
+      promptName: "指令C_雙語教案設計_臺南高實玫版.md",
+      template: "templates/C_雙語教案格式_臺南高實玫版.docx",
+      templateName: "C_雙語教案格式_臺南高實玫版.docx",
+      label: "C 雙語教案設計（臺南版）"
+    }
+  };
+
+  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="ver"]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".vcard"));
+  var fields = Array.prototype.slice.call(document.querySelectorAll(".field"));
+  var btnAll = document.getElementById("btnCopyAll");
+  var btnPrompt = document.getElementById("btnCopyPrompt");
+  var dlPrompt = document.getElementById("dlPrompt");
+  var dlTemplate = document.getElementById("dlTemplate");
+  var hint = document.getElementById("copyHint");
+  var reqCount = document.getElementById("reqCount");
+  var fillPreview = document.getElementById("fillPreview");
+  var promptView = document.getElementById("promptView");
+  var promptLen = document.getElementById("promptLen");
+  var form = document.getElementById("lessonForm");
+
+  var current = "A";
+
+  function version() {
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return radios[i].value;
+    }
+    return "A";
+  }
+
+  function ctrlOf(field) {
+    return field.querySelector("input, select, textarea");
+  }
+
+  function visibleFields(v) {
+    return fields.filter(function (f) {
+      return f.getAttribute("data-v").split(" ").indexOf(v) >= 0;
+    });
+  }
+
+  function readingField(field) {
+    var ctrl = ctrlOf(field);
+    if (!ctrl) return "";
+    if (ctrl.type === "checkbox") return ctrl.checked ? (field.getAttribute("data-true") || "需要") : "";
+    return (ctrl.value || "").trim();
+  }
+
+  function buildFillText() {
+    var v = version();
+    var vis = visibleFields(v);
+    var reqLines = [];
+    var optLines = [];
+    var missing = [];
+    var n = 0;
+    vis.forEach(function (f) {
+      var req = f.getAttribute("data-req") === "1";
+      var val = readingField(f);
+      var label = f.getAttribute("data-label");
+      if (!val) {
+        if (req) missing.push(label);
+        return;
+      }
+      n += 1;
+      var line = n + ". " + label + "：" + val;
+      if (req) reqLines.push(line);
+      else optLines.push(line);
+    });
+
+    var out = "";
+    out += "以下是我要的教案資訊，請直接依上面的指令生成完整教案，不要再問我問題。\n\n";
+    out += "【必填】\n" + (reqLines.length ? reqLines.join("\n") : "（尚未填寫，請依你的合理預設處理）") + "\n";
+    if (missing.length) {
+      out += "\n必填未填（請依你的合理預設處理）：" + missing.join("、") + "\n";
+    }
+    if (optLines.length) {
+      out += "\n【選填】\n" + optLines.join("\n") + "\n";
+    }
+    out += "\n教案請用繁體中文（雙語欄位保留中英對照）並照空白範本的欄位順序輸出。";
+    return { text: out, missing: missing, reqFilled: reqLines.length, reqTotal: reqLines.length + missing.length };
+  }
+
+  function fullMessage() {
+    var v = version();
+    var prompt = P[v] || "";
+    return prompt + "\n\n---\n\n" + buildFillText().text;
+  }
+
+  function refresh() {
+    current = version();
+    cards.forEach(function (c) {
+      c.classList.toggle("is-on", c.getAttribute("data-ver") === current);
+    });
+    fields.forEach(function (f) {
+      var show = f.getAttribute("data-v").split(" ").indexOf(current) >= 0;
+      f.hidden = !show;
+      if (!show) {
+        var ctrl = ctrlOf(f);
+        // 不清掉已輸入的值：切回原本版本還在
+      }
+    });
+
+    var m = META[current];
+    dlPrompt.href = m.prompt;
+    dlPrompt.setAttribute("download", m.promptName);
+    dlTemplate.href = m.template;
+    dlTemplate.setAttribute("download", m.templateName);
+
+    var prompt = P[current] || "";
+    promptView.textContent = prompt;
+    promptLen.textContent = prompt.length.toLocaleString() + " 字";
+
+    var info = buildFillText();
+    fillPreview.textContent = info.text;
+    if (info.reqTotal === 0) {
+      reqCount.textContent = "";
+    } else if (info.missing.length === 0) {
+      reqCount.textContent = "必填已填 " + info.reqFilled + "／" + info.reqTotal;
+      reqCount.classList.remove("missing");
+    } else {
+      reqCount.textContent = "必填還差 " + info.missing.join("、");
+      reqCount.classList.add("missing");
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function say(msg, warn) {
+    hint.textContent = msg;
+    hint.classList.toggle("warn", Boolean(warn));
+  }
+
+  function openAndSelect(pre) {
+    var d = pre.closest("details");
+    if (d) d.open = true;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) { /* 舊瀏覽器不支援時略過 */ }
+  }
+
+  btnAll.addEventListener("click", function () {
+    var info = buildFillText();
+    var msg = fullMessage();
+    copyText(msg).then(function (ok) {
+      if (!ok) {
+        say("這個瀏覽器擋了自動複製：已展開並選取下面「會送出的內容」，按複製即可。", true);
+        openAndSelect(fillPreview);
+        return;
+      }
+      if (info.missing.length) {
+        say("已複製（" + info.missing.length + " 個必填沒填，AI 會用預設）。貼到 ChatGPT／Gemini／Claude 送出即可。", true);
+      } else {
+        say("已複製！貼到 ChatGPT／Gemini／Claude 送出即可。");
+      }
+    });
+  });
+
+  btnPrompt.addEventListener("click", function () {
+    copyText(P[current] || "").then(function (ok) {
+      if (!ok) {
+        say("這個瀏覽器擋了自動複製：已展開並選取下面「指令全文」，按複製即可。", true);
+        openAndSelect(promptView);
+        return;
+      }
+      say("已複製 " + META[current].label + " 的指令全文。");
+    });
+  });
+
+  radios.forEach(function (r) {
+    r.addEventListener("change", function () {
+      say("");
+      refresh();
+    });
+  });
+  cards.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var r = c.querySelector('input[name="ver"]');
+      if (r) r.checked = true;
+      say("");
+      refresh();
+    });
+  });
+
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* ============================================================
+   ZoeCC 開發者署名 wren-sign.css　v1（2026-12-08）
+   Zoe 12-08：「每當有網頁設計開發 都要做一個系統開發者 Wren 的署名，看怎麼署名看起來比較高級」
+   樣子：  ────  系 統 開 發  ·  Wren  ────
+           左右兩條細線，中文小字拉開字距，名字用襯線斜體。顏色跟著頁面的字色走，不搶版面。
+   用法：
+     1. 把這支複製到網站自己的資料夾（cf 每個站各自部署，不能跨站引用）
+        <link rel="stylesheet" href="wren-sign.css">   ← 放在自己的 CSS 後面也可以
+     2. 頁尾放這一段（全螢幕工具、遊戲：放首頁或入口頁的頁尾，不放進遊戲畫面）
+        <p class="wren-sign"><span class="ws-role">系統開發</span><span class="ws-dot" aria-hidden="true"></span><span class="ws-name">Wren</span></p>
+   可調：--ws-color（字色，預設跟著父層）、--ws-line（細線顏色）、--ws-size（基準字級，預設 13px）
+   ============================================================ */
+.wren-sign {
+  --ws-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85em;
+  max-width: 30em;
+  margin: 2.2em auto 0;
+  padding: 0 1em calc(0.6em + env(safe-area-inset-bottom, 0px));
+  font-size: var(--ws-size);
+  line-height: 1.2;
+  color: var(--ws-color, inherit);
+  white-space: nowrap;
+}
+.wren-sign::before,
+.wren-sign::after {
+  content: "";
+  flex: 1 1 2.5em;
+  max-width: 5.5em;
+  min-width: 1.2em;
+  height: 1px;
+  background: var(--ws-line, currentColor);
+  opacity: 0.32;
+}
+.wren-sign .ws-role {
+  font-size: max(12px, 0.95em); /* 手機最小字 12px */
+  letter-spacing: 0.34em;
+  margin-right: -0.34em; /* 字距拉開後最後一個字右邊多一截，補回來才會置中 */
+}
+.wren-sign .ws-dot {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+.wren-sign .ws-name {
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-style: italic;
+  font-size: 1.5em;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  transform: translateY(-0.04em); /* 斜體襯線字基線偏低，往上提一點跟中文對齊 */
+}
+@media print {
+  .wren-sign { color: #555; }
+}

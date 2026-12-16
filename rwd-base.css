@@ -1,0 +1,150 @@
+/* ============================================================
+   ZoeCC 跨裝置自適應底稿 rwd-base.css　v1（2026-12-05）
+   用途：新網頁先引這支，手機、平板、電腦、摺疊機不跑版的地基。
+   用法：
+     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+     <link rel="stylesheet" href="rwd-base.css">   ← 放在自己的 CSS 前面
+   原則：全部用 :where() 包起來（權重 0），自己的 CSS 隨時蓋得過。
+   觀念來源：wshobson/agents responsive-design（MIT）、Every Layout 內在排版。
+   驗收：node 90_共用資源/12_跨裝置自適應/rwd-matrix.mjs <頁面或網址>
+   ============================================================ */
+
+/* ---------- 0. 設計變數：流體字級與間距（320px → 1440px 平滑變化，不用斷點） ---------- */
+:root {
+  --font-sans: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+
+  --step--1: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2:  clamp(1.44rem, 1.25rem + 0.9vw, 2rem);
+  --step-3:  clamp(1.73rem, 1.4rem + 1.6vw, 2.75rem);
+  --step-4:  clamp(2.07rem, 1.5rem + 2.8vw, 3.75rem);
+
+  --space-xs: clamp(0.25rem, 0.2rem + 0.25vw, 0.5rem);
+  --space-s:  clamp(0.5rem, 0.4rem + 0.5vw, 0.875rem);
+  --space-m:  clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --space-l:  clamp(1.5rem, 1.1rem + 2vw, 3rem);
+  --space-xl: clamp(2rem, 1.2rem + 4vw, 5rem);
+
+  /* 瀏海、圓角、Home 條的安全區（需要 viewport-fit=cover） */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --measure: 42em;          /* 內文一行最長約 40 個中文字 */
+  --container-max: 72rem;   /* 內容區最寬 */
+  --tap: 44px;              /* 觸控最小尺寸（Apple HIG 44pt） */
+}
+
+/* ---------- 1. 盒模型、文字縮放、長字換行 ---------- */
+:where(*, *::before, *::after) { box-sizing: border-box; }
+:where(html) {
+  -webkit-text-size-adjust: 100%;   /* iPhone 橫放不自動放大字 */
+  text-size-adjust: 100%;
+}
+:where(body) {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;               /* 手機網址列伸縮時高度跟著對 */
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.7;
+}
+/* 長網址、長英文、長數字不撐破版面 */
+:where(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, blockquote, figcaption, a, label, summary) {
+  overflow-wrap: anywhere;
+}
+:where(h1, h2, h3) { line-height: 1.3; text-wrap: balance; }
+:where(p) { text-wrap: pretty; }
+
+/* ---------- 2. 圖片影片不撐破 ---------- */
+:where(img, picture, video) { max-width: 100%; height: auto; }
+:where(canvas, svg, iframe, embed, object) { max-width: 100%; }
+:where(img) { vertical-align: middle; }
+
+/* ---------- 3. 表單：iPhone 輸入框字小於 16px 會自動放大整頁 ---------- */
+:where(input, select, textarea, button) { font: inherit; max-width: 100%; }
+@media (pointer: coarse) {
+  :where(input, select, textarea) { font-size: max(16px, 1em); }
+  :where(button, select, summary, [role="button"], input[type="button"], input[type="submit"]) {
+    min-height: var(--tap);
+    min-width: var(--tap);
+  }
+  /* 選單裡的連結也是手指要點的目標 */
+  :where(nav, [role="navigation"]) :where(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    min-width: var(--tap);
+  }
+}
+
+/* ---------- 4. 程式碼與寬表格：自己左右捲，不撐破整頁 ---------- */
+:where(pre) { max-width: 100%; overflow-x: auto; }
+:where(table) { border-collapse: collapse; }
+
+/* ============================================================
+   排版工具（不寫斷點也會自己變）
+   優先順序：先用這些內在排版 → 不夠再用 @container → 最後才用 @media
+   ============================================================ */
+
+/* 內容區：兩側留白＋安全區，最寬 --container-max */
+.rwd-container {
+  width: min(100% - 2 * var(--space-m) - var(--safe-left) - var(--safe-right), var(--container-max));
+  margin-inline: auto;
+}
+.rwd-prose { max-width: var(--measure); }
+
+/* 自動欄數網格：卡片最小 --min，放得下幾欄就幾欄，手機自動變一欄 */
+.rwd-grid {
+  display: grid;
+  gap: var(--gap, var(--space-m));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr));
+}
+
+/* 垂直堆疊：子元素之間固定間距 */
+.rwd-stack { display: flex; flex-direction: column; gap: var(--gap, var(--space-m)); }
+
+/* 一排按鈕、標籤：放不下自動換行 */
+.rwd-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--space-s)); }
+
+/* 並排 ↔ 直排切換：容器寬度小於 --switch-at 時全部變直排（不靠螢幕寬度） */
+.rwd-switcher { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+.rwd-switcher > * { flex-grow: 1; flex-basis: calc((var(--switch-at, 40rem) - 100%) * 999); }
+
+/* 側欄＋主欄：主欄小於 55% 時側欄自動掉到上面 */
+.rwd-sidebar { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+.rwd-sidebar > :first-child { flex-basis: var(--side, 16rem); flex-grow: 1; }
+.rwd-sidebar > :last-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
+
+/* 寬表格、時間軸、長圖：包一層自己左右捲 */
+.rwd-scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 元件依「自己的容器」變形：外層加 .rwd-cq，內層寫 @container (min-width: 30rem) {…} */
+.rwd-cq { container-type: inline-size; }
+
+/* 滿版首屏：用 svh，iPhone 網址列不會蓋掉底部按鈕 */
+.rwd-screen { min-height: 100vh; min-height: 100svh; }
+
+/* 固定在底部的控制列：自動避開 Home 條 */
+.rwd-fixed-bottom {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  padding-bottom: max(var(--space-s), var(--safe-bottom));
+  padding-left: max(var(--space-s), var(--safe-left));
+  padding-right: max(var(--space-s), var(--safe-right));
+}
+
+/* 固定比例的媒體框（影片、地圖、遊戲畫面） */
+.rwd-ratio { aspect-ratio: var(--ratio, 16 / 9); width: 100%; }
+.rwd-ratio > :where(img, video, iframe, canvas) { width: 100%; height: 100%; object-fit: cover; }
+
+/* 觸控目標：小圖示按鈕加這個 */
+.rwd-tap { min-width: var(--tap); min-height: var(--tap); display: inline-grid; place-items: center; }
