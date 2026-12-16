@@ -420,6 +420,33 @@ details.peek pre {
 }
 .origin p { margin: 0 0 8px; max-width: 52em; }
 
+/* ---------- repo / ai ---------- */
+.repo-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.repo-box p { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
+.repo-box strong { color: var(--ink); }
+.repo-box code, .where code {
+  font-family: "SFMono-Regular", Consolas, "Noto Sans TC", monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: rgba(35, 32, 26, 0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.repo-box a { color: var(--accent-ink); text-underline-offset: 3px; }
+#repoHint { color: var(--ink-soft); font-size: 0.875rem; margin: 0; min-height: 1.4em; font-weight: 500; }
+#repoHint.warn { color: var(--clay); }
+#step-repo .where { margin-top: 14px; }
+
 /* ---------- footer + controls ---------- */
 footer {
   border-top: 1px solid var(--line);
@@ -481,6 +508,7 @@ footer .wrap { padding-bottom: 32px; }
     <ul class="chips">
       <li>3 套指令</li>
       <li>3 份 Word 空白範本</li>
+      <li>也是 AI 技能：整個 repo 可交給 AI 直接讀</li>
       <li>純網頁，免登入、資料不離機</li>
     </ul>
   </div>
@@ -730,6 +758,39 @@ footer .wrap { padding-bottom: 32px; }
       </div>
     </section>
 
+    <!-- 給 AI 用（整個 repo 當技能） -->
+    <section class="step" id="step-repo">
+      <div class="step-head">
+        <span class="num">STEP 05</span>
+        <h2>把整個 GitHub repo 交給 AI</h2>
+        <p>如果同學用的 AI 工具會讀網頁或跑指令（例如 Claude Code、Codex、Cursor 或能讀網址的對話），不必手動複製三萬字的指令：把 repo 給它，它會讀裡面的 SKILL.md、三份指令、空白範本、課綱知識庫與轉檔腳本，問清欄位後直接產出教案 Word 檔。</p>
+      </div>
+      <div class="repo-box">
+        <p><strong>repo 網址</strong>　<code id="repoUrl">https://github.com/nb41f002/bilingual-lesson-plan</code></p>
+        <p>技能說明檔：<a href="SKILL.md">SKILL.md</a>　|　給 AI 的入口：<a href="AGENTS.md">AGENTS.md</a>、<a href="CLAUDE.md">CLAUDE.md</a></p>
+        <button id="btnCopyRepo" class="btn primary" type="button">複製給 AI 的起手句</button>
+        <p id="repoHint" role="status" aria-live="polite"></p>
+      </div>
+      <details class="peek">
+        <summary>看起手句內容（會帶上目前選的版本）</summary>
+        <pre id="repoPrompt"></pre>
+      </details>
+      <div class="where">
+        <article>
+          <h3>整包 clone</h3>
+          <p><code>git clone https://github.com/nb41f002/bilingual-lesson-plan.git</code>，在資料夾裡開 Claude Code 或 Codex，說「依 SKILL.md 幫我產生教案」即可。</p>
+        </article>
+        <article>
+          <h3>只能開網址的 AI</h3>
+          <p>貼上起手句，內含 SKILL.md 的原始檔網址；AI 若能讀網頁就會自己讀指令與範本，再請它照欄位輸出 Markdown 表格。</p>
+        </article>
+        <article>
+          <h3>會跑指令的代理工具</h3>
+          <p>clone 後執行 <code>python3 -m pip install python-docx</code>，AI 寫完教案可用 <code>scripts/md_to_docx.py</code> 直接轉出 .docx。</p>
+        </article>
+      </div>
+    </section>
+
     <!-- 送出前看一眼 -->
     <section class="step" id="step-check">
       <div class="notes">
@@ -805,6 +866,9 @@ footer .wrap { padding-bottom: 32px; }
   var promptView = document.getElementById("promptView");
   var promptLen = document.getElementById("promptLen");
   var form = document.getElementById("lessonForm");
+  var repoBtn = document.getElementById("btnCopyRepo");
+  var repoHint = document.getElementById("repoHint");
+  var repoPre = document.getElementById("repoPrompt");
 
   var current = "A";
 
@@ -872,6 +936,17 @@ footer .wrap { padding-bottom: 32px; }
     return prompt + "\n\n---\n\n" + buildFillText().text;
   }
 
+  function repoPromptText() {
+    return [
+      "請先讀這個 GitHub 專案裡的 SKILL.md：https://raw.githubusercontent.com/nb41f002/bilingual-lesson-plan/main/SKILL.md",
+      "（整個專案：https://github.com/nb41f002/bilingual-lesson-plan ；指令在 prompts/、空白範本在 templates/、知識庫在 knowledge/、轉檔腳本在 scripts/）",
+      "",
+      "照 SKILL.md 的流程幫我設計教案，版本是：" + META[current].label + "。",
+      "若我缺少必填欄位，請照該版指令的必問清單一次問完，再開始寫。",
+      "完成後輸出完整教案 Markdown，並用 scripts/md_to_docx.py 轉成 .docx；不能跑 Python 就把 Markdown 交給我。"
+    ].join("\n");
+  }
+
   function refresh() {
     current = version();
     cards.forEach(function (c) {
@@ -895,6 +970,7 @@ footer .wrap { padding-bottom: 32px; }
     var prompt = P[current] || "";
     promptView.textContent = prompt;
     promptLen.textContent = prompt.length.toLocaleString() + " 字";
+    repoPre.textContent = repoPromptText();
 
     var info = buildFillText();
     fillPreview.textContent = info.text;
@@ -975,6 +1051,19 @@ footer .wrap { padding-bottom: 32px; }
         return;
       }
       say("已複製 " + META[current].label + " 的指令全文。");
+    });
+  });
+
+  repoBtn.addEventListener("click", function () {
+    copyText(repoPromptText()).then(function (ok) {
+      if (!ok) {
+        repoHint.textContent = "這個瀏覽器擋了自動複製：已展開並選取下面的起手句，按複製即可。";
+        repoHint.classList.add("warn");
+        openAndSelect(repoPre);
+        return;
+      }
+      repoHint.textContent = "已複製起手句（" + META[current].label + "），貼給會讀網站的 AI 工具即可。";
+      repoHint.classList.remove("warn");
     });
   });
 
