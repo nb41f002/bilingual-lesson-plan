@@ -39,7 +39,7 @@ description: 雙語教案產生器：依三套正式格式（A 林子斌競賽�
    python scripts/md_to_docx.py <教案.md> <學校簡稱>_<領域>_<單元英文>_雙語教案.docx
    ```
    - 需要 `python-docx`：`python3 -m pip install python-docx`，或用 `uv run --with python-docx python scripts/md_to_docx.py ...`。
-   - 檔名照指令：A 版 `[學校簡稱]_[領域]_[單元名稱英文]_雙語教案.docx`。
+   - 檔名照各版指令規格：A 版 `[學校簡稱]_[領域]_[單元名稱英文]_雙語教案.docx`；B 版 `[學校簡稱]_[領域]_[單元名稱]_素養教案.docx`；C 版 `[學校簡稱]_[領域]_[單元英文]_台南雙語教案.docx`。
    - 執行環境不能跑 Python 時，把完整教案 Markdown 交給使用者，並說明可自行用 Word 貼上或改用有 Python 的環境跑腳本。
 5. **產出後提醒**（照指令「步驟三」）：領域核心素養與學習表現代碼再對照 CIRN 平台（https://cirn.moe.edu.tw/）確認；實際依班級微調時間與步驟；可加做學習單。
 
