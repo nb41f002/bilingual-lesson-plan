@@ -731,5 +731,28 @@ footer .wrap { padding-block: 20px 30px; }
   refresh();
 })();
 </script>
+<!-- GitHub Pages 搬遷公告 -->
+<style>
+  #gh-pages-move { position:fixed; z-index:2147483646; left:max(0.75rem,env(safe-area-inset-left)); bottom:calc(1rem + env(safe-area-inset-bottom)); max-width:calc(100% - 1.5rem); color-scheme:light dark; color:CanvasText; background:Canvas; border:1px solid GrayText; border-radius:0.5rem; box-shadow:0 0.15rem 0.6rem #0003; font:400 0.875rem/1.4 system-ui,sans-serif; text-align:left; }
+  #gh-pages-move summary { padding:0.35rem 0.65rem; cursor:pointer; }
+  #gh-pages-move a { display:inline-block; padding:0.35rem 0.65rem 0.55rem; text-decoration:underline; color:LinkText; }
+  @media print { #gh-pages-move { display:none; } }
+</style>
+<details id="gh-pages-move" open>
+  <summary>網站搬遷公告</summary>
+  <a href="https://ghp-nb41f002-bilingual-lesson-plan.echoofwren.workers.dev/">前往新版網址</a>
+</details>
+<script>
+  (() => {
+    const link = document.querySelector("#gh-pages-move a");
+    const target = new URL(link.href);
+    function updateLink() {
+      target.hash = location.hash;
+      link.href = target.href;
+    }
+    addEventListener("hashchange", updateLink);
+    updateLink();
+  })();
+</script>
 </body>
 </html>
